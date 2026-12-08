@@ -9,6 +9,7 @@
 | Software & Apps |install, crash, bugs, licences for business apps |"Excel crashes on open" |Outlook/Teams → Email & Collab |
 | Email & Collaboration |Outlook, Teams, calendars, shared drives |"Can't see shared calendar" |phishing email → Security |
 | Security |phishing, malware, lost device, suspicious activity |"Clicked a link, now asked for my password" |forgot password → Access |
+| Needs Info         |  no technical signal at all                                                   | "help, it doesn't work"                                           | laptop screen doesn't work→hardware                         |
 
 ## Priority
 Decide by impact (how many people) and workaround (can they keep working?).
@@ -22,10 +23,11 @@ Decide by impact (how many people) and workaround (can they keep working?).
 ## Routing
 | Category | Team |
 |---|---|
-| Access | Identity team |
+| Access & Accounts | Identity team |
 |Hardware|Desktop Support|
-|Network|NetOps|
-|Software and Email|App Support|
+|Network & VPN|NetOps|
+|Software & Apps|App Support|
+| Email & Collaboration              | App Support          |
 |Security|SecOps|
 |Needs Info| Triage|
 
