@@ -18,6 +18,7 @@ Decide by impact (how many people) and workaround (can they keep working?).
 - **P3:** degraded, or a workaround exists (e.g. printer down, another printer available). Also the default for Needs info.
 - **P4:** requests and questions (new software, how-to).
 - **VIP rule:** if the requester is marked VIP, raise priority by one level (never above P1).
+- **Deadline rule:** hard deadline today or tomorrow: raise one level
 
 
 ## Routing
@@ -36,3 +37,5 @@ Decide by impact (how many people) and workaround (can they keep working?).
 2. Label the root cause, not the symptom: "Teams is slow and wifi keeps dropping" → Network & VPN.
 3. One ticket gets one category: pick the issue that blocks the user most.
 4. Needs info only when there is no technical signal at all ("help, it doesn't work").
+6. Only a stated deadline of today or tomorrow counts.
+7. The word "urgent" on its own isn't a deadline. 

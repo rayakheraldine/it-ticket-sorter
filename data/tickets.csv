@@ -1,51 +1,51 @@
 id,requester_dept,vip,text,category,priority,team
-T001,Finance,no,Excel crashes on open since this morning's update. I can't do the month-end close without it and it's due today.,,,
-T002,Sales,no,How do I set an out-of-office reply in Outlook? Going on leave Thursday.,,,
-T003,Warehouse,no,Barcode scanner at packing station 2 doesn't beep or scan. We're using station 3 meanwhile.,,,
-T004,Support,no,"I can't see my manager's shared calendar anymore, it disappeared from the list.",,,
-T005,Reception,no,The printer on floor 3 is jammed again and blinking orange. floor 2 printer works so not urgent,,,
-T006,Marketing,no,המחשב לא מתחבר לרשת האלחוטית מאז הבוקר. כבל עובד.,,,
-T007,Engineering,no,"Requesting a new keyboard, the 'E' key is sticking.",,,
-T008,Engineering,no,"VPN disconnects every 10-15 minutes, I reconnect and it works again. annoying but I can work",,,
-T009,Operations,no,Is there a way to get Visio? Need to draw a process diagram sometime next week.,,,
-T010,Legal,yes,The contract management system shows an error 500 when I upload a PDF. Signing deadline is today at 17:00.,,,
-T011,Sales,yes,"I lost my phone at the airport, it has my work email and the MFA app on it.",,,
-T012,Engineering,no,My work laptop was stolen from my car last night. It was locked with a password and encrypted I think.,,,
-T013,Marketing,no,Outlook keeps asking for my password every few minutes even after I type it in. Email still comes through on my phone.,,,
-T014,Finance,no,"My laptop won't turn on at all. Tried charging it overnight, no lights. I have a backup desktop at my desk I can use for now.",,,
-T015,Finance,no,"Locked out of my account after I typed the wrong password a few times. Need it unlocked please, I can't open anything.",,,
-T016,Sales,no,urgent!!! nothing works pls call me,,,
-T017,Finance,no,"I can't open the bank portal website, every other site works fine.",,,
-T018,CEO Office,yes,"My laptop dropped and the screen is cracked, half of it is black. I fly to London tomorrow morning.",,,
-T019,HR,yes,Can't connect to VPN from the hotel. Says certificate error. Need to approve payroll today.,,,
-T020,HR,no,Someone logged into my account from another country at 3am according to the alert email. It wasn't me. I can still log in.,,,
-T021,Finance,no,"Hi, please see attached. Thanks",,,
-T022,Engineering,no,How do I set up the VPN on my personal Linux laptop? Is that even allowed?,,,
-T023,Operations,no,"אני צריך הרשאה לתיקייה של הרכש, המנהל אישר.",,,
-T024,Legal,no,Got an email saying my password will expire and to click here to keep it. It's from 'IT-HelpDesk' but the address looks weird. Didn't click anything yet.,,,
-T025,Finance,no,Got a weird email from 'our CEO' asking me to buy gift cards urgently and send the codes. Looks fake. Reporting it.,,,
-T026,Support,no,Teams calls keep freezing and dropping and my wifi keeps disconnecting too. started after the router change on our floor,,,
-T027,Engineering,no,"teams says 'we couldn't connect you' and won't load. Slack works, web works, everything else fine. Reinstalled already.",,,
-T028,Sales,no,"hi, new guy starting monday in sales (Daniel). can you create his accounts + email? thx",,,
-T029,Marketing,no,Antivirus popped up saying it quarantined a file from a download. Laptop seems fine. Should I do anything?,,,
-T030,Marketing,no,"Wifi on the 4th floor meeting rooms is basically unusable, works fine at my desk.",,,
-T031,Board,yes,Emails I send to external partners are bouncing back with 'message rejected'. Internal ones work.,,,
-T032,All staff,no,"VPN is down for everyone working from home, nobody on our team can connect since 9:00. Error 809.",,,
-T033,Engineering,no,help it doesnt work,,,
-T034,Sales,no,"Our Salesforce licence ran out?? it says 'license expired, contact admin'. I can't log any deals.",,,
-T035,Product,no,"The Jira board loads but the filters are broken, they show tickets from other projects. I can work around by searching manually.",,,
-T036,Support,no,the login page for the CRM just spins forever. also the wifi icon has an exclamation mark on it since I came in,,,
-T037,HR,no,"The MFA app on my new phone doesn't have my work account anymore, I moved phones over the weekend. Can't log in to anything that asks for the code.",,,
-T038,Sales,no,"laptop is super slow since yesterday, fan is loud all the time. outlook takes 5 min to open",,,
-T039,HR,no,Can you make a shared mailbox hr-recruiting@ for the recruiting team? 4 people need access.,,,
-T040,Reception,no,My computer is doing the thing again. Same as last time. Please come.,,,
-T041,Support,no,I clicked a link in an email about a parcel delivery and entered my work password. Now I see emails in my Sent folder I didn't write.,,,
-T042,Design,no,Adobe Illustrator crashes every time I open a file larger than ~50MB. Smaller files ok.,,,
-T043,Operations,no,Can you remove Noa's access to the finance drive? She moved to ops last week.,,,
-T044,Finance,no,"shared drive S: is gone from my computer after the restart, I need the budget files on it for a meeting in 30 min and nobody else can send them",,,
-T045,Marketing,yes,Password expired this morning and the reset page says my answer is wrong. I'm presenting to the board in an hour from my laptop.,,,
-T046,Engineering,no,"I need read access to the analytics shared folder for the Q4 project, my manager approved.",,,
-T047,Operations,no,"Many people on our floor are getting the same email with an invoice attachment from an unknown sender, and two of them already opened it. Their files now have a strange .locked extension.",,,
-T048,Data team,no,"Please install Python 3.12 and VS Code on my machine, need it for the new reporting project.",,,
-T049,Design,no,"second monitor keeps flickering every few seconds, really hard to work with it. laptop screen is fine",,,
-T050,Branch office Haifa,no,"Whole Haifa branch has no internet since the morning. 20 people, phones too. Using mobile hotspots for urgent stuff only.",,,
+T001,Finance,no,Excel crashes on open since this morning's update. I can't do the month-end close without it and it's due today.,Software & Apps,P1,App Support
+T002,Sales,no,How do I set an out-of-office reply in Outlook? Going on leave Thursday.,Email & Collaboration,P4,App Support
+T003,Warehouse,no,Barcode scanner at packing station 2 doesn't beep or scan. We're using station 3 meanwhile.,Hardware,P3,Desktop Support
+T004,Support,no,"I can't see my manager's shared calendar anymore, it disappeared from the list.",Email & Collaboration,P3,App Support
+T005,Reception,no,The printer on floor 3 is jammed again and blinking orange. floor 2 printer works so not urgent,Hardware,P3,Desktop Support
+T006,Marketing,no,המחשב לא מתחבר לרשת האלחוטית מאז הבוקר. כבל עובד.,Network & VPN,P3,NetOps
+T007,Engineering,no,"Requesting a new keyboard, the 'E' key is sticking.",Hardware,P4,Desktop Support
+T008,Engineering,no,"VPN disconnects every 10-15 minutes, I reconnect and it works again. annoying but I can work",Network & VPN,P3,NetOps
+T009,Operations,no,Is there a way to get Visio? Need to draw a process diagram sometime next week.,Software & Apps,P4,App Support
+T010,Legal,yes,The contract management system shows an error 500 when I upload a PDF. Signing deadline is today at 17:00.,Software & Apps,P1,App Support
+T011,Sales,yes,"I lost my phone at the airport, it has my work email and the MFA app on it.",Security,P1,SecOps
+T012,Engineering,no,My work laptop was stolen from my car last night. It was locked with a password and encrypted I think.,Security,P2,SecOps
+T013,Marketing,no,Outlook keeps asking for my password every few minutes even after I type it in. Email still comes through on my phone.,Email & Collaboration,P3,App Support
+T014,Finance,no,"My laptop won't turn on at all. Tried charging it overnight, no lights. I have a backup desktop at my desk I can use for now.",Hardware,P3,Desktop Support
+T015,Finance,no,"Locked out of my account after I typed the wrong password a few times. Need it unlocked please, I can't open anything.",Access & Accounts,P2,Identity team
+T016,Sales,no,urgent!!! nothing works pls call me,Needs Info,P3,Triage
+T017,Finance,no,"I can't open the bank portal website, every other site works fine.",Software & Apps,P2,App Support
+T018,CEO Office,yes,"My laptop dropped and the screen is cracked, half of it is black. I fly to London tomorrow morning.",Hardware,P1,Desktop Support
+T019,HR,yes,Can't connect to VPN from the hotel. Says certificate error. Need to approve payroll today.,Network & VPN,P1,NetOps
+T020,HR,no,Someone logged into my account from another country at 3am according to the alert email. It wasn't me. I can still log in.,Security,P1,SecOps
+T021,Finance,no,"Hi, please see attached. Thanks",Needs Info,P3,Triage
+T022,Engineering,no,How do I set up the VPN on my personal Linux laptop? Is that even allowed?,Network & VPN,P4,NetOps
+T023,Operations,no,"אני צריך הרשאה לתיקייה של הרכש, המנהל אישר.",Access & Accounts,P4,Identity team
+T024,Legal,no,Got an email saying my password will expire and to click here to keep it. It's from 'IT-HelpDesk' but the address looks weird. Didn't click anything yet.,Security,P2,SecOps
+T025,Finance,no,Got a weird email from 'our CEO' asking me to buy gift cards urgently and send the codes. Looks fake. Reporting it.,Security,P2,SecOps
+T026,Support,no,Teams calls keep freezing and dropping and my wifi keeps disconnecting too. started after the router change on our floor,Network & VPN,P2,NetOps
+T027,Engineering,no,"teams says 'we couldn't connect you' and won't load. Slack works, web works, everything else fine. Reinstalled already.",Email & Collaboration,P3,App Support
+T028,Sales,no,"hi, new guy starting monday in sales (Daniel). can you create his accounts + email? thx",Access & Accounts,P4,Identity team
+T029,Marketing,no,Antivirus popped up saying it quarantined a file from a download. Laptop seems fine. Should I do anything?,Security,P2,SecOps
+T030,Marketing,no,"Wifi on the 4th floor meeting rooms is basically unusable, works fine at my desk.",Network & VPN,P3,NetOps
+T031,Board,yes,Emails I send to external partners are bouncing back with 'message rejected'. Internal ones work.,Email & Collaboration,P2,App Support
+T032,All staff,no,"VPN is down for everyone working from home, nobody on our team can connect since 9:00. Error 809.",Network & VPN,P1,NetOps
+T033,Engineering,no,help it doesnt work,Needs Info,P3,Triage
+T034,Sales,no,"Our Salesforce licence ran out?? it says 'license expired, contact admin'. I can't log any deals.",Software & Apps,P2,App Support
+T035,Product,no,"The Jira board loads but the filters are broken, they show tickets from other projects. I can work around by searching manually.",Software & Apps,P3,App Support
+T036,Support,no,the login page for the CRM just spins forever. also the wifi icon has an exclamation mark on it since I came in,Network & VPN,P2,NetOps
+T037,HR,no,"The MFA app on my new phone doesn't have my work account anymore, I moved phones over the weekend. Can't log in to anything that asks for the code.",Access & Accounts,P2,Identity team
+T038,Sales,no,"laptop is super slow since yesterday, fan is loud all the time. outlook takes 5 min to open",Hardware,P3,Desktop Support
+T039,HR,no,Can you make a shared mailbox hr-recruiting@ for the recruiting team? 4 people need access.,Email & Collaboration,P4,App Support
+T040,Reception,no,My computer is doing the thing again. Same as last time. Please come.,Needs Info,P3,Triage
+T041,Support,no,I clicked a link in an email about a parcel delivery and entered my work password. Now I see emails in my Sent folder I didn't write.,Security,P1,SecOps
+T042,Design,no,Adobe Illustrator crashes every time I open a file larger than ~50MB. Smaller files ok.,Software & Apps,P3,App Support
+T043,Operations,no,Can you remove Noa's access to the finance drive? She moved to ops last week.,Access & Accounts,P4,Identity team
+T044,Finance,no,"shared drive S: is gone from my computer after the restart, I need the budget files on it for a meeting in 30 min and nobody else can send them",Email & Collaboration,P1,App Support
+T045,Marketing,yes,Password expired this morning and the reset page says my answer is wrong. I'm presenting to the board in an hour from my laptop.,Access & Accounts,P1,Identity team
+T046,Engineering,no,"I need read access to the analytics shared folder for the Q4 project, my manager approved.",Access & Accounts,P4,Identity team
+T047,Operations,no,"Many people on our floor are getting the same email with an invoice attachment from an unknown sender, and two of them already opened it. Their files now have a strange .locked extension.",Security,P1,SecOps
+T048,Data team,no,"Please install Python 3.12 and VS Code on my machine, need it for the new reporting project.",Software & Apps,P4,App Support
+T049,Design,no,"second monitor keeps flickering every few seconds, really hard to work with it. laptop screen is fine",Hardware,P3,Desktop Support
+T050,Branch office Haifa,no,"Whole Haifa branch has no internet since the morning. 20 people, phones too. Using mobile hotspots for urgent stuff only.",Network & VPN,P1,NetOps
