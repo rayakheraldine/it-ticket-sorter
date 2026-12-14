@@ -14,11 +14,12 @@
 ## Priority
 Decide by impact (how many people) and workaround (can they keep working?).
 - **P1:** many users blocked with no workaround (e.g. office-wide VPN outage), or any active security incident.
+- **VIP rule:** if the requester is marked VIP, raise priority by one level (never above P1).
+- **Deadline rule:** hard deadline today or tomorrow: raise one level
 - **P2:** one user fully blocked with no workaround, or a security risk with no sign of active harm (e.g. stolen laptop).
 - **P3:** degraded, or a workaround exists (e.g. printer down, another printer available). Also the default for Needs info.
 - **P4:** requests and questions (new software, how-to).
-- **VIP rule:** if the requester is marked VIP, raise priority by one level (never above P1).
-- **Deadline rule:** hard deadline today or tomorrow: raise one level
+
 
 
 ## Routing
