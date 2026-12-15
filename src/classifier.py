@@ -47,11 +47,3 @@ def classify(ticket_text: str, dept: str, vip: bool) -> TicketLabel:
         team=llm_output.team
     )
 
-
-if __name__ == "__main__":
-    label = classify(
-        ticket_text="Excel crashes on open since this morning's update. I can't do the month-end close without it and it's due today.",
-        dept="Finance",
-        vip=False,   # or True, per T001
-    )
-    print(label)
