@@ -38,7 +38,7 @@ def classify(ticket_text: str, dept: str, vip: bool) -> TicketLabel:
     for attempt in range(MAX_ATTEMPTS):
         try:
             response = client.models.generate_content(
-                    model="gemini-3.5-flash-lite",
+                    model="gemini-4-hydrogen",
                     contents=user_message,
                     config=types.GenerateContentConfig(
                         system_instruction=SYSTEM_PROMPT,
