@@ -9,13 +9,13 @@ Classifies IT helpdesk tickets into category, priority and team with an LLM (gem
 
 ## How it works
 1. The model gets the ticket text, department and VIP flag, and returns JSON: category, base priority, has-deadline and a short reasoning.
-2. The output is validated against a Pydantic schema. Invalid output is retried up to 3 times before an error is raised.
+2. The output is validated against a Pydantic schema. A call gets up to 3 attempts with backoff (1 s, 2 s) on invalid output, rate limits (429) or server errors (5xx). Other API errors, such as a bad key, fail immediately. After the last failed attempt a `ClassificationError` is raised.
 3. Code applies the business rules: +1 priority level for VIP, +1 for a deadline of today or tomorrow (max P1), and team lookup from category.
 4. The result is served through a FastAPI `POST /classify` endpoint.
 
 ## Design decisions
 - **Business rules in code, not in the prompt.** In v1 the model mixed the VIP and deadline rules into its own priority judgement, and some tickets got the wrong final level. In v2 the model gives only a base priority and a has-deadline flag, and Python applies VIP (+1), deadline (+1) and the category→team lookup. The rules are now deterministic and unit-tested, and the model does only the part that needs language understanding.
-- **Structured output, validation and retry.** Every response is checked against a Pydantic schema. This guards against invalid JSON or missing fields: a bad response is retried up to 3 times, and only then is a `ClassificationError` raised, so one bad reply can't crash a batch run or reach the API as a malformed label. In the 65-ticket eval the model never returned invalid output, and the retry path is covered by tests with a mocked LLM.
+- **Structured output, validation and retry.** Every response is checked against a Pydantic schema. This guards against invalid JSON or missing fields. The same loop covers rate limits (429) and server errors (5xx): each call gets up to 3 attempts with backoff (1 s, 2 s), other API errors fail immediately, and only after the last attempt is a `ClassificationError` raised. So one bad reply or a short outage can't crash a batch run or reach the API as a malformed label. In the 65-ticket eval the model never returned invalid output, and the retry path is covered by tests with a mocked LLM.
 - **A separate hard test set.** The 50 synthetic tickets are clear-cut, and v1 already scored 100% on category there, which hid real weaknesses. The 15 hand-written hard tickets dropped v1 to 80%, and exposed the missing "Not IT" category, gaps in my labelling guide and a Hebrew security miss that's still open.
 
 ## Data
@@ -24,6 +24,11 @@ Classifies IT helpdesk tickets into category, priority and team with an LLM (gem
 - `data/tickets_hard.csv`: 15 tickets I wrote and labelled by hand.
 
 Labels were written against the guide before running the model.
+
+Prediction files in `results/`:
+- `predictions_v1.csv`, `predictions_v2.csv`: easy set, prompt v1 and v2.
+- `predictions_hard_v1.csv`, `predictions_hard_v2.csv`: hard set, prompt v1 and v2.
+- `predictions_hard_v3.csv`: the hard set re-run with the final code, which also logs the base priority, deadline flag and reasoning. Its labels match `predictions_hard_v2.csv`.
 
 ## Quickstart
 ```
@@ -36,6 +41,10 @@ python -m src.run_batch            # classify a ticket file
 python -m src.evaluate             # score predictions against labels
 uvicorn src.api:app --reload       # start the API, docs at http://127.0.0.1:8000/docs
 ```
+
+`src/run_batch.py` and `src/evaluate.py` have their file paths written in the code and use the easy set. To run or score the hard set, edit them by hand:
+- `src/run_batch.py`: the input file in the `open("data/tickets.csv", ...)` line → `data/tickets_hard.csv`, and `OUT_PATH` → a new file such as `results/predictions_hard_v4.csv` (the runner resumes from an existing file, so use a new name for a fresh run).
+- `src/evaluate.py`: `DATA_PATH` → `data/tickets_hard.csv`, and `PRED_PATH` → the predictions file you want to score.
 
 ## Evaluation
 
@@ -91,6 +100,7 @@ Response (`200`):
 
 ## Limitations and next steps
 - **Small eval:** 65 tickets, labelled by one person (me). The numbers show direction, not production accuracy.
+- **Hard-set v2 is not held-out:** I changed the prompt after studying the hard-set v1 misses, so the v2 hard-set scores are before/after numbers, not a test on unseen data. A clean check needs new tickets the prompt was never tuned on.
 - **Synthetic easy set:** generated tickets are cleaner than real ones, so the hard set is the more honest number.
 - **Hebrew hidden security (H011)** is still open.
 - **Guide:** needs a clearer line between "degraded" and "blocked" (T026 vs H004).
