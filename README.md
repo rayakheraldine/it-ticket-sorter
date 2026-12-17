@@ -8,7 +8,7 @@ Classifies free-text IT support tickets into **category, priority (P1–P4) and 
 - [x] M1 part 2: hand-label the tickets (#1)
 - [x] M2: classifier with a Pydantic schema, structured output and retry (#2)
 - [x] M3: CLI (#3)
-- [ ] M4: evaluation: per-field accuracy, confusion matrix, zero-shot vs few-shot (#4)
+- [x] M4: evaluation: per-field accuracy, confusion matrix, zero-shot vs few-shot (#4)
 - [ ] M5: FastAPI `POST /classify`, tests and final README (#5)
 
 ## Data
