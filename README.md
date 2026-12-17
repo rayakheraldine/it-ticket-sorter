@@ -33,6 +33,48 @@ v2 changes: added the "Not IT" category, computed team from category in code, an
 - **Gaps in the guide:** for H008 and H010 the model read "one user fully blocked" as P2 before VIP. That was a fair reading, so I relabelled. T026 is labelled P2, but it matches H004, which I labelled P3, so the label is inconsistent.
 - The easy set is synthetic and clear-cut, so the hard set is the more honest number. It has only 15 tickets, and I tuned the prompt on it.
 
+## API
+
+Start the server:
+```
+uvicorn src.api:app --reload
+```
+Interactive docs: http://127.0.0.1:8000/docs
+
+### `POST /classify`
+
+Request:
+```json
+{
+  "text": "laptop is super slow since yesterday, fan is loud all the time. outlook takes 5 min to open",
+  "dept": "Sales",
+  "vip": false
+}
+```
+
+Response (`200`):
+```json
+{
+  "category": "Hardware",
+  "priority": "P3",
+  "team": "Desktop Support",
+  "base_priority": "P3",
+  "has_deadline": false,
+  "reasoning": "The laptop being overall slow with a constantly loud fan indicates a hardware root cause rather than an app-specific issue, with Outlook slowness as a symptom. One user is experiencing degraded performance rather than a full block, and no deadline is stated."
+}
+```
+
+`base_priority` is the model's judgement. `priority` is the final level after the VIP and deadline rules, which are applied in code, not by the model. `team` is looked up from the category in code.
+
+### Errors
+| Code | When |
+|---|---|
+| 422 | Invalid input, e.g. empty `text` or a missing field |
+| 503 | The classifier failed after retries, or the LLM API returned a non-retryable error. Internal error details are not exposed. |
+
+### Tests
+`tests/test_api.py` mocks the classifier, so API tests don't call the LLM.
+
 ## Setup
     git clone https://github.com/rayakheraldine/it-ticket-sorter.git
     cd it-ticket-sorter

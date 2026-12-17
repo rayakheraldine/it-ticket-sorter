@@ -1,4 +1,4 @@
-from pydantic import BaseModel
+from pydantic import BaseModel,Field
 from typing import Literal
 
 class TicketLabel(BaseModel):
@@ -17,3 +17,8 @@ class LLMOutput(BaseModel):
     base_priority: Literal["P1", "P2", "P3", "P4"]
     reasoning: str
     has_deadline: bool            
+
+class TicketRequest(BaseModel):
+    text: str = Field(min_length=1)
+    dept: str
+    vip: bool
