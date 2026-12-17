@@ -4,10 +4,10 @@ from google.genai import errors
 from src.classifier import classify, ClassificationError
 from pathlib import Path
 
-OUT_PATH = Path("results/predictions_v1.csv")
+OUT_PATH = Path("results/predictions_v2.csv")
 
 RPM = 5  
-FIELDNAMES = ["id", "pred_category", "pred_priority", "pred_team", "status", "error"]
+FIELDNAMES = ["id", "pred_category", "pred_priority", "pred_team", "status", "base_priority", "has_deadline", "reasoning", "error"]
 
 done_ids = set()
 if OUT_PATH.exists():
@@ -40,7 +40,10 @@ with open("data/tickets.csv", newline="", encoding="utf-8") as f_in, \
                 "id": row["id"],
                 "pred_category": label.category,
                 "pred_priority": label.priority,
+                "base_priority": label.base_priority,
+                "has_deadline": label.has_deadline,
                 "pred_team": label.team,
+                "reasoning":label.reasoning,
                 "status": "ok",
                 "error": "",
             })

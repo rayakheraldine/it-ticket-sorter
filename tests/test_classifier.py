@@ -3,8 +3,7 @@ from src import classifier
 from src.classifier import classify,ClassificationError
 from google.genai import errors
 
-VALID = '{"category": "Software & Apps", "team": "App Support", "base_priority": "P2", "has_deadline": false}'
-
+VALID = '{"category": "Software & Apps", "base_priority": "P2", "has_deadline": false, "reasoning": "Excel crashes for one user"}'
 class FakeResponse:
     def __init__(self, text):
         self.text = text          

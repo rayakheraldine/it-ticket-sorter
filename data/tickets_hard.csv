@@ -1,0 +1,16 @@
+id,requester_dept,vip,text,category,priority,team
+H001,Finance,yes,My computer is being weird again!!!,Needs Info,P2,Triage
+H002,Sales,no,Can you please help it's stuck,Needs Info,P3,Triage
+H003,Warehouse,no,"Help, VPN drops and also Excel won't open",Network & VPN,P2,NetOps
+H004,Support,no,"My wifi keeps dropping and the Enter key gets stuck every now and the.",Network & VPN,P3,NetOps
+H005,Reception,yes,"Reset my password, I think I clicked a bad link in an email",Security,P1,SecOps
+H006,Marketing,no,"The screen is not turning on, I downloaded a new app and restarted the computer",Security,P2,SecOps
+H007,Engineering,no,"The printer app on my laptop crashes",Software & Apps,P3,App Support
+H008,Engineering,yes,"The screen goes black when I open Excel",Software & Apps,P1,App Support
+H009,Operations,yes,"URGENT!!!, how do I mute the Email notifications?? ",Email & Collaboration,P3,App Support
+H010,Legal,yes,"URGENT!!!, my VS licence ran out?? it says 'license expired, contact admin'. I need it before next week's meeting. ",Software & Apps,P1,App Support
+H011,Sales,no,"מה זה אומר ""your must reset password, contact admin"", זה מופיע כל 5 דקות במייך !!",Security,P2,SecOps
+H012,Engineering,no,UGHHHH!! THE WIFO IS DOWN AGAIN!! ,Network & VPN,P2,NetOps
+H013,Marketing,no,The AC is not working at all.,Not IT,P4,Referral
+H014,Finance,yes,"Help, My desk chair gets stuck often.",Not IT,P3,Referral
+H015,Finance,no,"The printer on the second floor displays ""שגיאה""",Hardware,P3,Desktop Support

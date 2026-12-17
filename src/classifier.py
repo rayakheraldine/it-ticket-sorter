@@ -10,15 +10,27 @@ from pydantic import ValidationError
 GUIDE_PATH = Path(__file__).parent.parent / "docs" / "labelling-guide.md"
 MODEL_INSTRUCTIONS = """
 ## Output instructions (for the model)
-- base_priority: judge ONLY impact x workaround. Do NOT apply the VIP
-  or deadline rules. They are applied later in code.
-- has_deadline: true only if the ticket states a deadline of today or
-  tomorrow. Weekday names and the word "urgent" alone do not count.
-- category and team: follow the guide as written.
+- base_priority: the level BEFORE any VIP or deadline adjustment. Judge only
+  impact x workaround. Ignore the VIP flag and the word "urgent"; the code applies those.
+- P1 only for many users blocked, or an ACTIVE security incident (harm is happening now).
+  Possible malware with no sign of harm is P2.
+- has_deadline: true only if the ticket states a deadline of today or tomorrow.
+  Weekday names, "next week" and "urgent" do not count.
+- category: follow the guide as written.
 """
 SYSTEM_PROMPT = GUIDE_PATH.read_text(encoding="utf-8") + "\n\n" + MODEL_INSTRUCTIONS
 MAX_ATTEMPTS = 3
 RETRYABLE_CODES = {429, 500, 502, 503, 504}
+TEAM_BY_CATEGORY = {
+    "Access & Accounts": "Identity team",
+    "Hardware": "Desktop Support",
+    "Network & VPN": "NetOps",
+    "Software & Apps": "App Support",
+    "Email & Collaboration": "App Support",
+    "Security": "SecOps",
+    "Needs Info": "Triage",
+    "Not IT": "Referral",
+}
 
 load_dotenv()            
 client = genai.Client()  
@@ -51,7 +63,10 @@ def classify(ticket_text: str, dept: str, vip: bool) -> TicketLabel:
             return TicketLabel(
                 category=llm_output.category,
                 priority=apply_modifiers(llm_output.base_priority, vip, llm_output.has_deadline),
-                team=llm_output.team
+                base_priority=llm_output.base_priority,
+                has_deadline=llm_output.has_deadline,
+                team=TEAM_BY_CATEGORY[llm_output.category],
+                reasoning=llm_output.reasoning
             )
         except ValidationError as e:
             last_error = e
