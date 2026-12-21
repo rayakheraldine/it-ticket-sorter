@@ -97,6 +97,67 @@ Response (`200`):
 | 503 | The classifier failed after retries, or the LLM API returned a non-retryable error. Internal error details are not exposed. |
 
 `tests/test_api.py` mocks the classifier, so API tests don't call the LLM.
+## Database Schema
+Planned schema for storing tickets, predictions and eval runs in PostgreSQL (in progress)
+```mermaid
+erDiagram
+    CATEGORIES ||--o{ PREDICTIONS : "assigned to"
+    CATEGORIES |o--o{ TICKETS : "labelled as"
+    TICKETS ||--o{ PREDICTIONS : "classified in"
+    EVAL_RUNS |o--o{ PREDICTIONS : "includes"
+
+
+    TICKETS {
+        int id PK
+        text external_id UK "e.g. T001, H003; NULL for API tickets"
+        text source "NOT NULL, CHECK IN ('easy','hard','api')"
+        text text "NOT NULL"
+        text dept "NOT NULL"
+        boolean vip "NOT NULL, DEFAULT false"
+        int label_category_id FK "NULL = not labelled"
+        text label_priority "NULL = not labelled, CHECK IN ('P1','P2','P3','P4')"
+        timestamptz created_at "NOT NULL, DEFAULT now()"
+    }
+
+    PREDICTIONS {
+        int id PK
+        int eval_run_id FK "NULL for API predictions"
+        int ticket_id FK "NOT NULL"
+        text status "NOT NULL, CHECK IN ('ok','failed')"
+        int category_id FK "NOT NULL if ok, NULL if failed"
+        text base_priority "model output; NOT NULL if ok; CHECK IN ('P1','P2','P3','P4')"
+        boolean has_deadline "model output; NOT NULL if ok"
+        text priority "final, after VIP/deadline rules; NOT NULL if ok; same CHECK"
+        text reasoning "NULL if failed"
+        text error_msg "NULL if ok, NOT NULL if failed"
+        text model "NOT NULL"
+        text prompt_version "NOT NULL"
+        timestamptz created_at "NOT NULL, DEFAULT now()"
+    }
+
+    CATEGORIES {
+        int id PK
+        text category UK "NOT NULL"
+        text team "NOT NULL"
+    }
+
+    EVAL_RUNS {
+        int id PK
+        text model "NOT NULL"
+        int num_tickets "NOT NULL"
+        int num_failed "NOT NULL, check between 0 and num_tickets"
+        text test_set "NOT NULL; check sets that are labelled, CHECK IN ('easy','hard')"
+        text prompt_version "NOT NULL"
+        float8 team_acc "check team_acc between 0 and 1"
+        float8 cat_acc "check cat_acc between 0 and 1"
+        float8 priority_acc "check priority_acc between 0 and 1"
+        timestamptz ran_at "NOT NULL; default now()"
+    }
+```
+### Why it's 3NF
+1NF/2NF: every column holds one value, and every table has a single-column surrogate key, so no column can depend on only part of a key.
+3NF: storing team on PREDICTIONS would create a transitive dependency, prediction id → category → team. Instead, team is stored once in CATEGORIES, one row per category. That table is still 3NF because category is unique (a candidate key), so team depends on a key.
+Deliberate exceptions: final priority could be derived from base_priority, has_deadline and vip, but it's stored so old predictions keep the value the system actually returned even if the VIP/deadline rules change later. model and prompt_version appear on both PREDICTIONS and EVAL_RUNS because api predictions have no eval run.
 
 ## Limitations and next steps
 - **Small eval:** 65 tickets, labelled by one person (me). The numbers show direction, not production accuracy.
@@ -105,4 +166,4 @@ Response (`200`):
 - **Hebrew hidden security (H011)** is still open.
 - **Guide:** needs a clearer line between "degraded" and "blocked" (T026 vs H004).
 - **CI:** `genai.Client()` is created at import, so tests need an API key. Next: create the client lazily and add GitHub Actions.
-- **Stretch:** store results in SQLite and add an SQL report.
+- **Stretch:** store results in PostgreSQL and add an SQL report.
