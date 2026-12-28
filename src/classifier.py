@@ -33,7 +33,13 @@ TEAM_BY_CATEGORY = {
 }
 
 load_dotenv()            
-client = genai.Client()  
+_client = None
+
+def get_client():
+    global _client
+    if _client is None:
+        _client = genai.Client()
+    return _client 
 
 class ClassificationError(Exception):
     """Raised when the classification fails after multiple attempts."""
@@ -49,7 +55,7 @@ def classify(ticket_text: str, dept: str, vip: bool) -> TicketLabel:
     last_error = None
     for attempt in range(MAX_ATTEMPTS):
         try:
-            response = client.models.generate_content(
+            response = get_client().models.generate_content(
                     model="gemini-4-hydrogen",
                     contents=user_message,
                     config=types.GenerateContentConfig(
